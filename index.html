@@ -1,21 +1,67 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#000000">
-    <title>CINEFLIX PERÚ</title>
-
-    <script>
-        window.location.replace("https://cineflix.app/");
-    </script>
-
-    <noscript>
-        <meta http-equiv="refresh" content="0;url=https://cineflix.app/">
-    </noscript>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>CINEFLIX PERÚ | Plataformas</title>
+  <style>
+    :root { color-scheme: dark; --red:#e50914; --bg:#080808; --panel:#151515; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--bg); color:#fff; font-family:Arial,Helvetica,sans-serif; }
+    body { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px 18px; }
+    main { width:min(100%,760px); text-align:center; }
+    .brand { margin-bottom:12px; font-size:clamp(30px,7vw,48px); font-weight:900; letter-spacing:.08em; }
+    .brand span { color:var(--red); }
+    .subtitle { margin:0 0 34px; color:#aaa; font-size:14px; letter-spacing:.12em; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .platform {
+      min-height:220px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      gap:18px; padding:24px 16px; border:1px solid #303030; border-radius:18px;
+      background:linear-gradient(145deg,#1b1b1b,#101010); text-decoration:none; color:#fff;
+      transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+    }
+    .platform:hover,.platform:focus-visible { transform:translateY(-4px); border-color:var(--red); box-shadow:0 12px 34px #e5091425; outline:none; }
+    .logo-wrap { width:100px; height:100px; display:grid; place-items:center; border-radius:22px; background:#090909; border:1px solid #333; overflow:hidden; }
+    .logo-wrap img { width:100%; height:100%; object-fit:contain; padding:12px; }
+    .fallback-logo { font-weight:900; font-size:26px; letter-spacing:-.06em; }
+    .fallback-logo .red { color:var(--red); }
+    .name { font-size:clamp(18px,4vw,23px); font-weight:800; }
+    .hint { color:#aaa; font-size:13px; }
+    footer { margin-top:26px; color:#777; font-size:12px; line-height:1.5; }
+    @media(max-width:480px) { .grid { grid-template-columns:1fr; } .platform { min-height:185px; } }
+  </style>
 </head>
 <body>
+  <main>
+    <div class="brand">CINEFLIX <span>PERÚ</span></div>
+    <p class="subtitle">ELIGE TU PLATAFORMA</p>
+
+    <section class="grid" aria-label="Plataformas Cineflix">
+      <a class="platform" href="https://cineflix.click/" target="_self" rel="noopener">
+        <div class="logo-wrap">
+          <img src="https://www.google.com/s2/favicons?domain=cineflix.click&sz=128"
+               alt="Logo de Cineflix.click"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div class="fallback-logo" style="display:none">CINE<span class="red">FLIX</span></div>
+        </div>
+        <div class="name">Cineflix.click</div>
+        <div class="hint">Abrir plataforma</div>
+      </a>
+
+      <a class="platform" href="https://cineflix.app/" target="_self" rel="noopener">
+        <div class="logo-wrap">
+          <img src="https://www.google.com/s2/favicons?domain=cineflix.app&sz=128"
+               alt="Logo de Cineflix.app"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div class="fallback-logo" style="display:none">CINE<span class="red">FLIX</span></div>
+        </div>
+        <div class="name">Cineflix.app</div>
+        <div class="hint">Abrir plataforma</div>
+      </a>
+    </section>
+
+    <footer>Selecciona una plataforma para abrirla en esta misma pestaña.</footer>
+  </main>
 </body>
 </html>
